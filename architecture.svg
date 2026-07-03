@@ -1,0 +1,87 @@
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="Comic Sans MS, Segoe Print, cursive">
+  <defs>
+    <filter id="sketchy" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="noise" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#2b2b2b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="560" fill="#faf7f0"/>
+
+  <text x="450" y="42" text-anchor="middle" font-size="26" fill="#222" filter="url(#sketchy)">Leave Manager MCP Server — how it fits together</text>
+
+  <!-- Claude Desktop box -->
+  <g filter="url(#sketchy)">
+    <rect x="60" y="90" width="230" height="110" rx="14" fill="#fff3d6" stroke="#333" stroke-width="2.5"/>
+  </g>
+  <text x="175" y="130" text-anchor="middle" font-size="19" fill="#222">Claude Desktop</text>
+  <text x="175" y="155" text-anchor="middle" font-size="13" fill="#555">(the MCP "host")</text>
+  <text x="175" y="175" text-anchor="middle" font-size="13" fill="#555">you type in plain</text>
+  <text x="175" y="192" text-anchor="middle" font-size="13" fill="#555">English, e.g. "check</text>
+
+  <text x="175" y="230" text-anchor="middle" font-size="12" fill="#777" font-style="italic">"how many leaves does E001 have?"</text>
+
+  <!-- arrow 1 -->
+  <path d="M290 150 C 340 150, 350 150, 395 150" fill="none" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrow)" filter="url(#sketchy)"/>
+  <text x="342" y="135" text-anchor="middle" font-size="12" fill="#444">stdio (JSON-RPC)</text>
+
+  <!-- MCP Server box -->
+  <g filter="url(#sketchy)">
+    <rect x="400" y="80" width="250" height="140" rx="14" fill="#dff0ff" stroke="#333" stroke-width="2.5"/>
+  </g>
+  <text x="525" y="112" text-anchor="middle" font-size="19" fill="#222">LeaveManager</text>
+  <text x="525" y="130" text-anchor="middle" font-size="13" fill="#555">(FastMCP server, main.py)</text>
+  <line x1="420" y1="140" x2="630" y2="140" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="525" y="160" text-anchor="middle" font-size="12" fill="#333">get_leave_balance()</text>
+  <text x="525" y="178" text-anchor="middle" font-size="12" fill="#333">apply_leave()</text>
+  <text x="525" y="196" text-anchor="middle" font-size="12" fill="#333">get_leave_history()</text>
+
+  <!-- arrow 2 -->
+  <path d="M650 150 C 690 150, 700 150, 730 150" fill="none" stroke="#2b2b2b" stroke-width="2" marker-end="url(#arrow)" filter="url(#sketchy)"/>
+
+  <!-- Data store -->
+  <g filter="url(#sketchy)">
+    <rect x="735" y="95" width="140" height="110" rx="14" fill="#e8ffe0" stroke="#333" stroke-width="2.5"/>
+  </g>
+  <text x="805" y="130" text-anchor="middle" font-size="15" fill="#222">employee_</text>
+  <text x="805" y="148" text-anchor="middle" font-size="15" fill="#222">leaves</text>
+  <text x="805" y="170" text-anchor="middle" font-size="11" fill="#555">(in-memory dict</text>
+  <text x="805" y="185" text-anchor="middle" font-size="11" fill="#555">-- resets on restart)</text>
+
+  <!-- response arrow going back -->
+  <path d="M400 250 C 300 250, 250 250, 175 220" fill="none" stroke="#2b2b2b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow)" filter="url(#sketchy)"/>
+  <text x="290" y="270" text-anchor="middle" font-size="12" fill="#444" font-style="italic">"E001 has 18 days left"</text>
+
+  <!-- Employee record cards -->
+  <text x="120" y="330" font-size="16" fill="#222" filter="url(#sketchy)">Sample records:</text>
+
+  <g filter="url(#sketchy)">
+    <rect x="100" y="345" width="220" height="90" rx="10" fill="#fff" stroke="#333" stroke-width="2"/>
+  </g>
+  <text x="115" y="370" font-size="13" fill="#222">E001</text>
+  <text x="115" y="390" font-size="12" fill="#555">balance: 18</text>
+  <text x="115" y="408" font-size="12" fill="#555">history: 2 leaves taken</text>
+
+  <g filter="url(#sketchy)">
+    <rect x="340" y="345" width="220" height="90" rx="10" fill="#fff" stroke="#333" stroke-width="2"/>
+  </g>
+  <text x="355" y="370" font-size="13" fill="#222">E002</text>
+  <text x="355" y="390" font-size="12" fill="#555">balance: 20</text>
+  <text x="355" y="408" font-size="12" fill="#555">history: no leaves yet</text>
+
+  <!-- resource note -->
+  <g filter="url(#sketchy)">
+    <rect x="600" y="345" width="240" height="90" rx="10" fill="#ffe9e0" stroke="#333" stroke-width="2"/>
+  </g>
+  <text x="615" y="370" font-size="13" fill="#222">greeting://{name}</text>
+  <text x="615" y="390" font-size="12" fill="#555">an MCP "resource" --</text>
+  <text x="615" y="408" font-size="12" fill="#555">a friendly hello, on demand</text>
+
+  <text x="450" y="500" text-anchor="middle" font-size="13" fill="#777" filter="url(#sketchy)">
+    Claude decides which tool to call based on your message -- the tool runs locally on your machine, nothing leaves it.
+  </text>
+  <text x="450" y="525" text-anchor="middle" font-size="12" fill="#999">sketched by hand (well, by SVG pretending to be hand-drawn) for the README</text>
+</svg>
